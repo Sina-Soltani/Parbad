@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <PackageId>Parbad.Owin</PackageId>
-    <PackageValidationBaselineVersion>1.4.0</PackageValidationBaselineVersion>
     <Product>Parbad.Owin</Product>
     <TargetFramework>net472</TargetFramework>
     <Description>Owin integration for Parbad project.
