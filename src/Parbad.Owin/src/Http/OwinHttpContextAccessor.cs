@@ -18,5 +18,15 @@ public class OwinHttpContextAccessor : IHttpContextAccessor
         HttpContext = new DefaultHttpContext(new FeatureCollection(new OwinFeatureCollection(owinContext.Environment)));
     }
 
+    /// <summary>
+    /// The <see cref="HttpContext"/> gets <paramref name="serviceProvider"/> as its request services, as in ASP.NET Core,
+    /// so Parbad can read its options during the request, e.g. the nonce of the form that sends the customer to the bank.
+    /// Dependency injection chooses this constructor.
+    /// </summary>
+    public OwinHttpContextAccessor(IOwinContext owinContext, IServiceProvider serviceProvider) : this(owinContext)
+    {
+        HttpContext.RequestServices = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
+    }
+
     public HttpContext HttpContext { get; set; }
 }
