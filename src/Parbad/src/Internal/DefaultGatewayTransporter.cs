@@ -38,11 +38,14 @@ public class DefaultGatewayTransporter : IGatewayTransporter
         if (Descriptor.Type == GatewayTransporterDescriptor.TransportType.Post)
         {
             string? nonce = null;
-            var parbadOptions = _httpContext.RequestServices.GetRequiredService<IOptions<ParbadOptions>>();
+
+            // An HttpContext created outside the ASP.NET Core pipeline may have no request services; the form is then
+            // rendered without a nonce.
+            var parbadOptions = _httpContext.RequestServices?.GetService<IOptions<ParbadOptions>>();
 
             HttpResponseUtilities.AddNecessaryContents(_httpContext, "text/html");
 
-            if (parbadOptions.Value.NonceFactory != null)
+            if (parbadOptions?.Value.NonceFactory != null)
             {
                 nonce = parbadOptions.Value.NonceFactory(_httpContext);
             }
