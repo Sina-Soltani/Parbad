@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <PackageId>Parbad.Mvc5</PackageId>
-    <PackageValidationBaselineVersion>2.4.0</PackageValidationBaselineVersion>
     <Product>Parbad.Mvc5</Product>
     <TargetFramework>net472</TargetFramework>
     <Description>ASP.NET MVC 5 integration for Parbad project.

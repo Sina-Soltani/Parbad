@@ -11,7 +11,7 @@
     every package and to the package dependencies between them.
   -->
   <PropertyGroup>
-    <VersionPrefix>4.0.0</VersionPrefix>
+    <VersionPrefix>4.0.1</VersionPrefix>
   </PropertyGroup>
 
   <!-- Package metadata, for every project that is not a test project (test projects are named *.Tests or *.Tests.*). -->
@@ -30,7 +30,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 
-    <!-- Each project sets PackageValidationBaselineVersion: the release its public API is compared with. -->
+    <!-- Every package is compared with the previous release, so a breaking change fails the build. -->
+    <PackageValidationBaselineVersion>4.0.0</PackageValidationBaselineVersion>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
 
