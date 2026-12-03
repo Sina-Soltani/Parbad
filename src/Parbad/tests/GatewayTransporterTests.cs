@@ -60,4 +60,22 @@ public class GatewayTransporterTests
         var html = Encoding.UTF8.GetString(((MemoryStream)_httpContext.Response.Body).ToArray());
         Assert.That(html, Does.Contain($"action=\"{expectedUrl}\""));
     }
+
+    [Test]
+    public async Task Transporter_Posts_Without_Request_Services()
+    {
+        // An HttpContext created outside the ASP.NET Core pipeline, e.g. from OWIN, may have no request services.
+        _httpContext.RequestServices = null;
+
+        const string expectedUrl = "http://test.com";
+
+        var descriptor = GatewayTransporterDescriptor.CreatePost(expectedUrl, new List<KeyValuePair<string, string>>());
+
+        IGatewayTransporter transporter = new DefaultGatewayTransporter(_httpContext, descriptor);
+
+        await transporter.TransportAsync();
+
+        var html = Encoding.UTF8.GetString(((MemoryStream)_httpContext.Response.Body).ToArray());
+        Assert.That(html, Does.Contain($"action=\"{expectedUrl}\""));
+    }
 }
